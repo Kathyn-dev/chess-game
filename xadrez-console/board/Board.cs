@@ -18,11 +18,38 @@
         {
             return pieces[line, column];
         }
-
+        public Piece piece(Position pos)
+        {
+            return pieces[pos.line, pos.column];
+        }
+        public bool thereIsAPiece(Position pos)
+        {
+            validatePosition(pos);
+            return piece(pos) != null;
+        }
         public void placePiece(Piece p, Position pos)
         {
+            if(thereIsAPiece(pos))
+            {
+                throw new BoardException("There is already a piece on this position " + pos);
+            }
             pieces[pos.line, pos.column] = p;
             p.position = pos;
+        }
+        public bool validPosition (Position pos)
+        {
+            if (pos.line < 0 || pos.line >= lines || pos.column < 0 || pos.column >= columns)
+            {
+                return false;
+            }
+            return true;
+        }
+        public void validatePosition(Position pos)
+        {
+            if (!validPosition(pos))
+            {
+                throw new BoardException("Invalid Position!");
+            }
         }
     }
 }

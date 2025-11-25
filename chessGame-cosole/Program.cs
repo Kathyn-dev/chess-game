@@ -1,7 +1,7 @@
 ﻿using board;
 using chess;
 
-namespace xadrez_console
+namespace chessGame_console
 {
     class Program
     {
@@ -19,6 +19,11 @@ namespace xadrez_console
                     Console.WriteLine();
                     Console.Write("Origin: ");
                     Position origin = Screen.readPositionChess().toPosition();
+
+                    bool[,] possibleMoviments = game.tab.piece(origin).possibleMoviments();
+
+                    Console.Clear();
+                    Screen.pintBoard(game.tab, possibleMoviments);
 
                     Console.Write("Destination: ");
                     Position destination = Screen.readPositionChess().toPosition();

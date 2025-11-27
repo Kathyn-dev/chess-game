@@ -25,6 +25,7 @@ namespace chessGame_console
                     Console.Clear();
                     Screen.pintBoard(game.tab, possibleMoviments);
 
+                    Console.WriteLine();
                     Console.Write("Destination: ");
                     Position destination = Screen.readPositionChess().toPosition();
 
